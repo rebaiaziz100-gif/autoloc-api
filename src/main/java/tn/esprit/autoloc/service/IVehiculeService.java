@@ -11,4 +11,6 @@ public interface IVehiculeService {
     Vehicule afficherVehiculeById(Long id);
 
     void supprimerVehicule(Long id);
+    Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
+    Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 }

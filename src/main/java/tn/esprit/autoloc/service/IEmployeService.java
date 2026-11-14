@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import jakarta.transaction.Transactional;
 import tn.esprit.autoloc.domain.Employe;
 
 import java.util.List;
@@ -11,4 +12,10 @@ public interface IEmployeService {
     Employe afficherEmployeById(Long id);
 
     void supprimerEmploye(Long id);
+
+    @Transactional
+    Employe desaffecterEmploye(Long idEmploye);
+
+    @Transactional
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

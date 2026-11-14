@@ -15,6 +15,7 @@ import java.util.List;
 
 public class EmployeController {
     private final IEmployeService EmployeService;
+
     @GetMapping("/afficherToutesEmploye")
     public List<Employe> getAllEmployes(){
         return EmployeService.afficherToutesEmploye();
@@ -40,6 +41,16 @@ public class EmployeController {
     @DeleteMapping("/supprimerEmploye/{idEmploye}")
     public void supprimerEmploye(@PathVariable Long idEmploye){
         EmployeService.supprimerEmploye(idEmploye);
+    }
+
+    @PutMapping("/desaffecterEmploye/{idEmploye}")
+    public Employe desaffecterEmploye(@PathVariable Long idEmploye) {
+        return EmployeService.desaffecterEmploye(idEmploye);
+    }
+
+    @PutMapping("/affecterEmploye/{idEmploye}/{idAgence}")
+    public Employe affecterEmploye(@PathVariable Long idEmploye, @PathVariable Long idAgence) {
+        return EmployeService.affecterEmploye(idEmploye, idAgence);
     }
 
 
