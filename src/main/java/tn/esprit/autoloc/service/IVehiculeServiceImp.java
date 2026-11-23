@@ -3,16 +3,20 @@ package tn.esprit.autoloc.service;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 //import org.springframework.beans.factory.annotation.Autowired;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
+@Slf4j
 
 public class IVehiculeServiceImp implements IVehiculeService {
     //@Autowired
@@ -65,5 +69,31 @@ public class IVehiculeServiceImp implements IVehiculeService {
         Equipement equipement = equipementRepository.findById(idEquipement).get();
         vehicule.getEquipements().remove(equipement);
         return vehiculeRepository.save(vehicule);
+    }
+
+    @Scheduled(fixedRate = 60000, initialDelay = 5000)
+    public void actualiserEtatVehicule() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        System.out.println("Actualisation des vehicules");
+
+        throw new RuntimeException("Test de l'aspect d'exception");
+    }
+
+
+    /*@Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        log.info("Nombre total de véhicules : " + vehicules.size());
+        log.info("Date d'actualisation : " + new Date());
+    }*/
+
+    @Scheduled(cron = "0 0 9 * * MON")
+    public void genererRapportVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        int total = vehicules.size();
+
+        log.info("===== Rapport des véhicules =====");
+        log.info("Nombre total de véhicules : " + total);
+        log.info("Date de génération : " + new Date());
     }
 }

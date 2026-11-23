@@ -3,16 +3,21 @@ package tn.esprit.autoloc.service;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 //import org.springframework.beans.factory.annotation.Autowired;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @AllArgsConstructor
+@Slf4j
 
 public class IAgenceServiceImp implements IAgenceService {
     //@Autowired
@@ -61,4 +66,11 @@ public class IAgenceServiceImp implements IAgenceService {
         agenceSaved.setVehicule(vehicules);
         return agenceSaved;
     }
+
+    /*@Scheduled(fixedDelay = 2, timeUnit = TimeUnit.MINUTES)
+    public void suivreNombreAgences() {
+        List<Agence> agences = agenceRepository.findAll();
+        log.info("Nombre total d'agences : " + agences.size());
+        log.info("Date de vérification : " + new Date());
+    }*/
 }
