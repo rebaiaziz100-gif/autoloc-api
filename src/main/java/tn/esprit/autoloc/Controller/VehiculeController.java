@@ -53,4 +53,10 @@ public class VehiculeController {
     }
 
 
+    @GetMapping("/afficherparMarque/{b}")
+    public List<Vehicule> afficherVehiculesMarques(@PathVariable String b){
+        return VehiculeService.retournerVehiculeParMarque(b);
+    }
+
+
 }

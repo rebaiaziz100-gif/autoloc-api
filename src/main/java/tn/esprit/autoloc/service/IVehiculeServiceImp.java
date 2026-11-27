@@ -71,6 +71,11 @@ public class IVehiculeServiceImp implements IVehiculeService {
         return vehiculeRepository.save(vehicule);
     }
 
+    @Override
+    public List<Vehicule> retournerVehiculeParMarque(String m) {
+        return vehiculeRepository.findByMarque(m);
+    }
+
     @Scheduled(fixedRate = 60000, initialDelay = 5000)
     public void actualiserEtatVehicule() {
         List<Vehicule> vehicules = vehiculeRepository.findAll();
