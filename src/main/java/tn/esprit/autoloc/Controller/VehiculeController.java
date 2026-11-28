@@ -100,4 +100,20 @@ public class VehiculeController {
     }
 
 
+    @GetMapping("/marque-disponible/{marque}")
+    public List<Vehicule> marqueDisponible(@PathVariable String marque) {
+        return VehiculeService.getByMarqueDisponible(marque);
+    }
+
+    @GetMapping("/suv-ou-berline")
+    public List<Vehicule> suvOuBerline() {
+        return VehiculeService.getSuvOuBerline();
+    }
+
+    @GetMapping("/marque-tarif-inf-100/{marque}")
+    public List<Vehicule> marqueTarifInf100(@PathVariable String marque) {
+        return VehiculeService.getByMarqueTarifInferieur100(marque);
+    }
+
+
 }

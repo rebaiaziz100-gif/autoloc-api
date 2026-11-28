@@ -27,4 +27,8 @@ public interface IVehiculeService {
     List<Vehicule> getTarifInferieur(Double tarif);
     List<Vehicule> getTarifSuperieurOuEgal(Double tarif);
 
+    List<Vehicule> getByMarqueDisponible(String marque);
+    List<Vehicule> getSuvOuBerline();
+    List<Vehicule> getByMarqueTarifInferieur100(String marque);
+
 }

@@ -138,4 +138,18 @@ public class IVehiculeServiceImp implements IVehiculeService {
     public List<Vehicule> getTarifSuperieurOuEgal(Double tarif) {
         return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
     }
+
+
+    @Override
+    public List<Vehicule> getByMarqueDisponible(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+    @Override
+    public List<Vehicule> getSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+    @Override
+    public List<Vehicule> getByMarqueTarifInferieur100(String marque) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, 100.0);
+    }
 }
