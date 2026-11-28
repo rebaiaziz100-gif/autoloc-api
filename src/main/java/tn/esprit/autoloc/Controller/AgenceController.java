@@ -52,5 +52,9 @@ public class AgenceController {
         return agenceService.getByVille(ville);
     }
 
+    @GetMapping("/nom-termine/{nom}")
+    public List<Agence> nomTermine(@PathVariable String nom) {
+        return agenceService.searchByNomFin(nom);
+    }
 
 }

@@ -74,5 +74,15 @@ public class VehiculeController {
         return VehiculeService.getDisponibles();
     }
 
+    @GetMapping("/marque-contient/{marque}")
+    public List<Vehicule> marqueContient(@PathVariable String marque) {
+        return VehiculeService.searchByMarque(marque);
+    }
+
+    @GetMapping("/modele-commence/{modele}")
+    public List<Vehicule> modeleCommence(@PathVariable String modele) {
+        return VehiculeService.searchByModeleDebut(modele);
+    }
+
 
 }

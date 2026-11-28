@@ -116,4 +116,13 @@ public class IVehiculeServiceImp implements IVehiculeService {
         log.info("Nombre total de véhicules : " + total);
         log.info("Date de génération : " + new Date());
     }
+
+    @Override
+    public List<Vehicule> searchByMarque(String marque) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(marque);
+    }
+    @Override
+    public List<Vehicule> searchByModeleDebut(String modele) {
+        return vehiculeRepository.findByModeleStartingWithIgnoreCase(modele);
+    }
 }

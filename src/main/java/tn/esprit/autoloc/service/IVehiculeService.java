@@ -20,4 +20,7 @@ public interface IVehiculeService {
     public List<Vehicule> getByCategorie(CategorieVehicule categorie);
     public List<Vehicule> getDisponibles();
 
+    List<Vehicule> searchByMarque(String marque);
+    List<Vehicule> searchByModeleDebut(String modele);
+
 }

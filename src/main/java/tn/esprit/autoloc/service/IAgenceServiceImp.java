@@ -79,4 +79,10 @@ public class IAgenceServiceImp implements IAgenceService {
         log.info("Nombre total d'agences : " + agences.size());
         log.info("Date de vérification : " + new Date());
     }*/
+
+
+    @Override
+    public List<Agence> searchByNomFin(String nom) {
+        return agenceRepository.findByNomEndingWithIgnoreCase(nom);
+    }
 }
