@@ -2,6 +2,7 @@ package tn.esprit.autoloc.Controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 
@@ -56,6 +57,21 @@ public class VehiculeController {
     @GetMapping("/afficherparMarque/{b}")
     public List<Vehicule> afficherVehiculesMarques(@PathVariable String b){
         return VehiculeService.retournerVehiculeParMarque(b);
+    }
+
+    @GetMapping("/marque/{marque}")
+    public List<Vehicule> byMarque(@PathVariable String marque) {
+        return VehiculeService.retournerVehiculeParMarque(marque);
+    }
+
+    @GetMapping("/categorie/{categorie}")
+    public List<Vehicule> byCategorie(@PathVariable CategorieVehicule categorie) {
+        return VehiculeService.getByCategorie(categorie);
+    }
+
+    @GetMapping("/disponibles")
+    public List<Vehicule> disponibles() {
+        return VehiculeService.getDisponibles();
     }
 
 

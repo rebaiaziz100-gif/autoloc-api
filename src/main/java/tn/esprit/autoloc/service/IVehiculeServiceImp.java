@@ -6,7 +6,9 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
@@ -50,7 +52,20 @@ public class IVehiculeServiceImp implements IVehiculeService {
 
     }
 
+
     private final VehiculeRepository vehiculeRepository;
+
+    public List<Vehicule> getByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+    public List<Vehicule> getByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+    public List<Vehicule> getDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+
     private final EquipementRepository equipementRepository;
 
     @Transactional

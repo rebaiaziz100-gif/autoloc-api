@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -33,8 +34,10 @@ public class Vehicule {
     @ManyToMany(fetch = FetchType.EAGER)
     List<Equipement> equipements = new ArrayList<>();
     @OneToMany(mappedBy = "vehicule")
+            @JsonIgnore
     List<Reservation> reservations = new ArrayList<>();
     @OneToMany(mappedBy = "vehicule")
+            @JsonIgnore
     List<Maintenance> maintenances = new ArrayList<>();
     @ManyToOne
     Agence agence;

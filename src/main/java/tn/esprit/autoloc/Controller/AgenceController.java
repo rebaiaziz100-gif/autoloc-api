@@ -47,5 +47,10 @@ public class AgenceController {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
 
+    @GetMapping("/ville/{ville}")
+    public List<Agence> ByVille(@PathVariable String ville) {
+        return agenceService.getByVille(ville);
+    }
+
 
 }

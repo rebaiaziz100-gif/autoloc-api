@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
 import java.util.List;
@@ -15,5 +16,8 @@ public interface IVehiculeService {
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 
     public List<Vehicule> retournerVehiculeParMarque(String m);
+
+    public List<Vehicule> getByCategorie(CategorieVehicule categorie);
+    public List<Vehicule> getDisponibles();
 
 }

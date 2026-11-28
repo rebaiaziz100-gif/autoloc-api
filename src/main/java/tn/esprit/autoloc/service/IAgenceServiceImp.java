@@ -3,6 +3,8 @@ package tn.esprit.autoloc.service;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 //import org.springframework.beans.factory.annotation.Autowired;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -49,6 +51,10 @@ public class IAgenceServiceImp implements IAgenceService {
     public void supprimerAgence(Long id) {
         agenceRepository.deleteById(id);
 
+    }
+
+    public List<Agence> getByVille(String ville) {
+        return agenceRepository.findByVille(ville);
     }
     private final VehiculeRepository vehiculeRepository;
 
