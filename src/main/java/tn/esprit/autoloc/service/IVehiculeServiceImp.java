@@ -152,4 +152,13 @@ public class IVehiculeServiceImp implements IVehiculeService {
     public List<Vehicule> getByMarqueTarifInferieur100(String marque) {
         return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, 100.0);
     }
+
+    @Override
+    public List<Vehicule> getDisponiblesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+    @Override
+    public List<Vehicule> getParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
 }

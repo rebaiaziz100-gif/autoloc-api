@@ -31,4 +31,7 @@ public interface IVehiculeService {
     List<Vehicule> getSuvOuBerline();
     List<Vehicule> getByMarqueTarifInferieur100(String marque);
 
+    List<Vehicule> getDisponiblesParTarifCroissant();
+    List<Vehicule> getParTarifDecroissant();
+
 }

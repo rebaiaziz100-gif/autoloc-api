@@ -116,4 +116,15 @@ public class VehiculeController {
     }
 
 
+    @GetMapping("/disponibles-tarif-croissant")
+    public List<Vehicule> disponiblesTarifCroissant() {
+        return VehiculeService.getDisponiblesParTarifCroissant();
+    }
+
+    @GetMapping("/tarif-decroissant")
+    public List<Vehicule> tarifDecroissant() {
+        return VehiculeService.getParTarifDecroissant();
+    }
+
+
 }
