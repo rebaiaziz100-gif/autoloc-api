@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repository.MaintenanceRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -41,5 +42,10 @@ public class IMaintenanceServiceImp implements IMaintenanceService {
     public void supprimerMaintenance(Long id) {
         MaintenanceRepository.deleteById(id);
 
+    }
+
+    @Override
+    public List<Maintenance> getFinEntre(LocalDate debut, LocalDate fin) {
+        return MaintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }
