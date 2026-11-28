@@ -16,4 +16,8 @@ public interface VehiculeRepository extends JpaRepository<Vehicule,Long> {
     List<Vehicule> findByMarqueContainingIgnoreCase(String marque);
     List<Vehicule> findByModeleStartingWithIgnoreCase(String modele);
 
+    List<Vehicule> findByTarifJournalierGreaterThan(Double tarif);
+    List<Vehicule> findByTarifJournalierLessThan(Double tarif);
+    List<Vehicule> findByTarifJournalierGreaterThanEqual(Double tarif);
+
 }

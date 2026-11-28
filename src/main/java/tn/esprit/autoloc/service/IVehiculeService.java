@@ -23,4 +23,8 @@ public interface IVehiculeService {
     List<Vehicule> searchByMarque(String marque);
     List<Vehicule> searchByModeleDebut(String modele);
 
+    List<Vehicule> getTarifSuperieur(Double tarif);
+    List<Vehicule> getTarifInferieur(Double tarif);
+    List<Vehicule> getTarifSuperieurOuEgal(Double tarif);
+
 }

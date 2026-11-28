@@ -125,4 +125,17 @@ public class IVehiculeServiceImp implements IVehiculeService {
     public List<Vehicule> searchByModeleDebut(String modele) {
         return vehiculeRepository.findByModeleStartingWithIgnoreCase(modele);
     }
+
+    @Override
+    public List<Vehicule> getTarifSuperieur(Double tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+    @Override
+    public List<Vehicule> getTarifInferieur(Double tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+    @Override
+    public List<Vehicule> getTarifSuperieurOuEgal(Double tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
 }

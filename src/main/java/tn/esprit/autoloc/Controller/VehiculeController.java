@@ -84,5 +84,20 @@ public class VehiculeController {
         return VehiculeService.searchByModeleDebut(modele);
     }
 
+    @GetMapping("/tarif-superieur/{tarif}")
+    public List<Vehicule> tarifSup(@PathVariable Double tarif) {
+        return VehiculeService.getTarifSuperieur(tarif);
+    }
+
+    @GetMapping("/tarif-inferieur/{tarif}")
+    public List<Vehicule> tarifInf(@PathVariable Double tarif) {
+        return VehiculeService.getTarifInferieur(tarif);
+    }
+
+    @GetMapping("/tarif-superieur-egal/{tarif}")
+    public List<Vehicule> tarifSupEgal(@PathVariable Double tarif) {
+        return VehiculeService.getTarifSuperieurOuEgal(tarif);
+    }
+
 
 }
