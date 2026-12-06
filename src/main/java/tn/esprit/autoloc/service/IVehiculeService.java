@@ -34,4 +34,7 @@ public interface IVehiculeService {
     List<Vehicule> getDisponiblesParTarifCroissant();
     List<Vehicule> getParTarifDecroissant();
 
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
+
 }

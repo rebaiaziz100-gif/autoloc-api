@@ -126,5 +126,15 @@ public class VehiculeController {
         return VehiculeService.getParTarifDecroissant();
     }
 
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return VehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return VehiculeService.countVehiculesByAgence();
+    }
+
 
 }
