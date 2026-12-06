@@ -2,6 +2,7 @@ package tn.esprit.autoloc.domain;
 
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
@@ -30,6 +31,7 @@ public class Client {
     String numPermis;
     LocalDate dateInscription;
     @OneToMany(mappedBy = "client")
+    @JsonIgnore
     List<Reservation> reservations = new ArrayList<>();
 
 

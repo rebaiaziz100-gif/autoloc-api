@@ -15,4 +15,7 @@ public interface IReservationService {
 
     List<Reservation> getDebutApres(LocalDate date);
     List<Reservation> getFinAvant(LocalDate date);
+
+    List<Reservation> getReservationsByClient(Long idClient);
+    List<Object[]> countReservationsByClient();
 }
